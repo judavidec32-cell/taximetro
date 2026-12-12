@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fondo">#0E1116</color>
+    <color name="tarjeta">#1A1F27</color>
+    <color name="amarillo">#FFC400</color>
+    <color name="texto">#FFFFFF</color>
+    <color name="suave">#B8C0CC</color>
+    <color name="tenue">#7F8A99</color>
+    <color name="ic_launcher_background">#FFC400</color>
+</resources>
