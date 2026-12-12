@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tarifas"
+            android:textColor="@color/texto"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Vienen las del Decreto 20261000001075 de 2026 de la Alcaldía de Popayán, vigentes desde el 20 de marzo de 2026. Si sale un decreto nuevo, cámbialas aquí (en pesos, sin puntos)."
+            android:textColor="@color/suave"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:id="@+id/campos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <Button
+            android:id="@+id/guardar"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="28dp"
+            android:backgroundTint="@color/amarillo"
+            android:text="GUARDAR"
+            android:textColor="#111111"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/restaurar"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="@color/tarjeta"
+            android:text="VOLVER A LAS TARIFAS DEL DECRETO"
+            android:textColor="@color/suave"
+            android:textSize="15sp" />
+    </LinearLayout>
+</ScrollView>
