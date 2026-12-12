@@ -1,0 +1,58 @@
+name: Compilar APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Preparar firma
+        run: |
+          if [ ! -f app/taximetro.keystore ]; then
+            keytool -genkeypair -keystore app/taximetro.keystore -storetype PKCS12 \
+              -alias taximetro -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass taximetro -keypass taximetro -dname "CN=Taximetro"
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add app/taximetro.keystore
+            git commit -m "Firma de la app"
+            git push
+          fi
+
+      - name: Compilar
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Preparar APK
+        run: cp app/build/outputs/apk/release/app-release.apk Taximetro.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Taximetro
+          path: Taximetro.apk
+
+      - name: Publicar descarga
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete ultima --yes --cleanup-tag || true
+          gh release create ultima Taximetro.apk \
+            --title "Taxímetro (última versión)" \
+            --notes "Descarga Taximetro.apk desde el celular e instálalo." \
+            --latest
